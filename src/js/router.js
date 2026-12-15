@@ -1,16 +1,18 @@
 export function initRouter(routes) {
-  const app = document.getElementById("app");
+  function renderRoute() {
+    const hash = window.location.hash || "#/overview";
+    const page = routes[hash];
 
-  function render() {
-    const path = window.location.hash.slice(1) || "/overview";
-    const page = routes[path];
-
-    app.innerHTML = page
-      ? page()
-      : "<h1>404 - Page not found</h1>";
+    if (page) {
+      page();
+    } else {
+      const notFound = routes["#/404"];
+      if (notFound) {
+        notFound();
+      }
+    }
   }
 
-  window.addEventListener("hashchange", render);
-
-  render();
+  window.addEventListener("load", renderRoute);
+  window.addEventListener("hashchange", renderRoute);
 }

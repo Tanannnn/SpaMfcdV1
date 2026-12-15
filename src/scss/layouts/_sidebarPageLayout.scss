@@ -1,0 +1,18 @@
+main.section:has(.app-shell) { padding:0; margin:0; background:var(--page-bg); }
+main.section:has(.app-shell) > .container { width:100%; max-width:none; margin:0; }
+.app-mobile-sidebar { display:none; border-bottom:1px solid var(--border); background:var(--sidebar-bg); padding:1rem 1.25rem; }
+.app-sidebar-icon-btn { width:32px; height:32px; border:0; border-radius:14px; background:#f2f3f5; font-size:1rem; color:#64748b; cursor:pointer; }
+.app-sidebar-overlay { position:fixed; inset:0; background:var(--overlay); opacity:0; visibility:hidden; transition:.25s ease; z-index:1200; }
+.app-sidebar-overlay.is-active { opacity:1; visibility:visible; }
+.app-shell { display:flex; height:calc(100dvh - 44px); background:var(--page-bg); }
+.app-sidebar { width:var(--sidebar-width); min-width:var(--sidebar-width); max-width:var(--sidebar-width); border-right:1px solid var(--border); background:var(--sidebar-bg); padding:1.5rem 1rem 2rem; height:100%; overflow:auto; }
+.app-main-content { flex:1; min-width:0; padding:2rem 3rem; overflow-y:auto; background:var(--page-bg); }
+.app-main-content > .section { padding:0; }
+.app-main-content > .section > .container { width:100%; max-width:none; }
+.app-sidebar-mobile-head { display:none; }
+.app-sidebar .menu { max-height:none; overflow:visible; white-space:normal; }
+.app-sidebar .input, .app-sidebar .button { font-size:.9rem; }
+.app-sidebar .field { margin-bottom:.65rem; }
+.app-sidebar .input { background:#fff; }
+.app-sidebar::-webkit-scrollbar, .app-main-content::-webkit-scrollbar { width:8px; height:8px; }
+.app-sidebar::-webkit-scrollbar-thumb, .app-main-content::-webkit-scrollbar-thumb { background:#929292; border-radius:10px; }

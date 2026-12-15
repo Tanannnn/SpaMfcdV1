@@ -1,0 +1,121 @@
+.is-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #ffffff;
+}
+
+.navbar-shadow {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+#navbar .navbar {
+  min-height: 44px;
+  height: 44px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+#navbar .container {
+  width: 100%;
+  max-width: 100% !important;
+  padding: 0 25px;
+}
+
+#navbar .navbar-brand {
+  min-height: 44px;
+  align-items: center;
+}
+
+#navbar .navbar-brand img {
+  width: 48px;
+  max-width: 48px;
+  max-height: 30px;
+  height: auto;
+  object-fit: contain;
+}
+
+.navbar-brand a {
+  p {
+    color: $primaryColor;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  span {
+    color: $secondaryColor;
+  }
+}
+
+.navbar-end a {
+  color: $secondaryColor;
+}
+
+.navbar-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.navbar-main-menu {
+  flex-grow: 1;
+  justify-content: flex-end;
+}
+
+#navbar .logo-item {
+  gap: 8px;
+  padding: 0;
+}
+
+#navbar .navbar-menu {
+  min-height: 44px;
+  box-shadow: none;
+}
+
+#navbar .navbar-end {
+  align-items: center;
+  gap: 4px;
+}
+
+#navbar .navbar-end .navbar-item {
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#navbar .navbar-end .navbar-item i,
+#navbar .navbar-end .navbar-item svg {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+}
+
+#navbar .navbar-item.is-active,
+#navbar .navbar-item:hover,
+#navbar .navbar-item:focus {
+  background-color: transparent !important;
+}
+
+.navbar-brand .logo-item:hover,
+.navbar-brand .logo-item:focus,
+.navbar-brand .logo-item:active {
+  background-color: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+
+.app-sticky { position:sticky; top:0; z-index:1000; background:#fff; }
+.app-shadow { box-shadow:0 2px 8px rgba(0,0,0,.15); }
+.app-top-navbar-right { flex-grow:1; justify-content:flex-end; }
+#navbar .navbar-brand img { max-width:64px; }
+#navbar .navbar-start > .navbar-item { font-size:.9rem; padding:0 .65rem; }
+@media (max-width:1023px) {
+  #navbar .navbar { height:auto; min-height:44px; }
+  #navbar .container { padding:0 12px; }
+  #navbar .navbar-brand p { font-size:11px; white-space:normal; }
+  #navbar .navbar-start > .navbar-item { padding:.5rem .75rem; }
+}
