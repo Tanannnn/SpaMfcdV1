@@ -1,0 +1,29 @@
+/* II.13.5 */
+.app-footer {
+  position: relative;
+  z-index: 10;
+  margin-top: 3rem;
+  background: #f8f9fa;
+  border-top: 1px solid #ddd;
+  padding: 2rem 1.5rem;
+}
+.app-footer .title {
+  margin-bottom: 1rem;
+  color: var(--text-soft);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+.app-footer ul {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+.app-footer li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+.app-footer img { height: 1rem; width: auto; vertical-align: middle; margin-right: 0.5rem; }
+.app-footer i { margin-right: 6px; }
+.app-footer li, .app-footer a, .app-footer p { font-size: clamp(0.8rem, 1vw, 0.95rem); }
+.app-footer a { color: #363636; transition: color 0.2s ease; }
+.app-footer a:hover { color: $primaryColor; }
+@media screen and (max-width: 768px) {
+  .app-shell { display: block; height: auto; }
+  .app-footer { margin-top: 1.5rem; padding: 1.5rem 1rem; }
+}

@@ -1,0 +1,56 @@
+// Хүснэгт доторх зурагны тоог харуулах товч.
+.image-count-tag {
+  cursor: pointer;
+  text-align: center;
+  color: white;
+  border: 0;
+  border-radius: 999px;
+  &:hover { background-color: $primaryColorDark; }
+}
+
+// Зураг харуулах modal.
+#imageModal {
+  z-index: 1300;
+  .modal-card {
+    width: 640px;
+    max-width: 92vw;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .modal-card-head { padding: 1.2rem 1.5rem; }
+  .modal-card-title { font-size: 1.1rem; text-align: center; white-space: normal; }
+  .modal-card-body { padding: 1.5rem; }
+  .image-viewport {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  #slideshowImage {
+    max-height: 52vh;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+  #slideshowImage:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 0;
+    background: #000;
+    transform: none !important;
+  }
+}
+
+.zoomable-image {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#fullscreenBtn { border: none; }

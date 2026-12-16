@@ -22,3 +22,14 @@ export async function getNutritions() {
   nutritionCache = data;
   return data;
 }
+
+// Өмнөх хуудсууд хуучин string бүтэцтэй өгөгдлөө ашиглана.
+let legacyCache = null;
+export async function getLegacyNutritions() {
+  if (DATA_MODE === "api") return getNutritions();
+  if (legacyCache) return legacyCache;
+  const response = await fetch("./data/nutritions.json");
+  if (!response.ok) throw new Error("Failed to load nutritions data");
+  legacyCache = await response.json();
+  return legacyCache;
+}

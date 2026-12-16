@@ -1,38 +1,49 @@
 import { getNutritions } from "../services/nutritionService.js";
-import { escapeHtml } from "../utils/escapeHtml.js";
+import { buildFoodGroups, bindSearchEvents, renderDefaultTables, initNutritionData, applyPendingSelectedFoodsFromOverview } from "../fn/foodSearchEvents.js";
+import { renderSidebarPageLayout } from "../layouts/sidebarPageLayout.js";
+import { bindSidebar, bindMenuListToggle } from "../fn/sidebarEvents.js";
+import { renderPageLayout } from "../layouts/pageLayout.js";
+import { renderNotification } from "../layouts/notificationLayout.js";
+import { renderSearchFoodName } from "../components/searchFoodNameSidebar.js";
+import { renderSearchSettings } from "../components/searchSettingsSidebar.js";
+import { renderFoodGroupList } from "../components/searchFoodGroupListSidebar.js";
+import { loadImages } from "../services/imageService.js";
+import { renderImageModal, bindImageModalEvents } from "../components/imageModal.js";
 
-// II.6.5: Service/data layer-аас өгөгдөл авч дэлгэцэд харуулах.
+import { t } from "../i18n/i18n.js";
+
+let imageModalBound = false;
+let requestId = 0;
 export async function renderSearchPage() {
   const app = document.getElementById("app");
   if (!app) return;
-
-  app.innerHTML = `
-    <div class="box">
-      <h1 class="title is-4">Search</h1>
-      <p>Loading data...</p>
-    </div>
-  `;
-  const box = app.firstElementChild;
+  const currentRequest = ++requestId;
+  const isCurrent = () => currentRequest === requestId && window.location.hash === "#/search";
+  app.innerHTML = renderPageLayout({ content: renderNotification(t("notification.loadingData")) });
 
   try {
-    const foods = await getNutritions();
-    // Өгөгдөл ирэхээс өмнө өөр хуудас руу шилжсэн бол дахин зурахгүй.
-    if (!box.isConnected) return;
-
-    box.innerHTML = `
-      <h1 class="title is-4">Search</h1>
-      <p class="mb-4">Loaded foods: ${foods.length}</p>
-      ${foods.map((food) => `
-        <div>${escapeHtml(food.food_name)} (${escapeHtml(food.food_code)})</div>
-      `).join("")}
-    `;
-  } catch (error) {
-    if (box.isConnected) {
-      box.innerHTML = `
-        <h1 class="title is-4">Search</h1>
-        <p class="has-text-danger">Failed to load nutrition data.</p>
-      `;
+    const nutritionData = await getNutritions();
+    await loadImages();
+    if (!isCurrent()) return;
+    initNutritionData(nutritionData);
+    const groupedFoods = buildFoodGroups(nutritionData);
+    app.innerHTML = renderSidebarPageLayout({
+      sidebarContent: `${renderSearchFoodName()} ${renderSearchSettings()} ${renderFoodGroupList(groupedFoods)}`,
+      pageId: "search",
+      pageTitle: t("searchPage.title"),
+      mainContent: `<div id="resultTbl">${renderDefaultTables(nutritionData)}</div>`,
+    }) + renderImageModal();
+    bindSidebar();
+    bindMenuListToggle();
+    bindSearchEvents();
+    applyPendingSelectedFoodsFromOverview();
+    if (!imageModalBound) {
+      bindImageModalEvents();
+      imageModalBound = true;
     }
+  } catch (error) {
+    if (!isCurrent()) return;
+    app.innerHTML = renderPageLayout({ content: renderNotification(t("notification.failedToLoadNutritionData"), "danger") });
     console.error("Failed to load nutrition data:", error);
   }
 }

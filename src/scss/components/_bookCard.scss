@@ -1,0 +1,29 @@
+/* II.12.4 */
+.book-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.book-cover {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: #f7f7fa;
+}
+.book-description {
+  flex: 1;
+  text-align: justify;
+  height: 220px;
+  min-height: 220px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+.book-footer {
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  margin-top: auto;
+}

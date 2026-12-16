@@ -1,82 +1,130 @@
+
 import { escapeHtml } from "../utils/escapeHtml.js";
 
-// Хүнсний найрлагыг харуулах анхны тохиргоо.
 const nutritionOptions = [
-  { value: "proximates", label: "Proximates", checked: true },
-  { value: "minerals", label: "Minerals", checked: true },
-  { value: "vitamins", label: "Vitamins", checked: true },
+  {
+    value: "proximates",
+    label: "Proximates",
+    checked: true
+  },
+  {
+    value: "minerals",
+    label: "Minerals",
+    checked: true
+  },
+  {
+    value: "vitamins",
+    label: "Vitamins",
+    checked: true
+  },
   {
     value: "collection_information",
     label: "Collection information",
-    checked: false,
+    checked: false
   },
   {
     value: "edible_inedible_part",
     label: "Edible inedible part",
-    checked: false,
+    checked: false
   },
   {
     value: "pretreatment_conditions",
     label: "Pretreatment conditions",
-    checked: false,
+    checked: false
   },
-  { value: "description", label: "Description", checked: false },
-  { value: "images", label: "Images", checked: false },
+  {
+    value: "description",
+    label: "Description",
+    checked: false
+  },
+  {
+    value: "images",
+    label: "Images",
+    checked: false
+  }
 ];
 
-// Хүнсний найрлагын checkbox сонголтыг дүрслэх функц
-// <input type="checkbox" checked name="nutrition" value="proximates"> Proximates
-// <input type="checkbox" name="nutrition" value="collection_information"> Collection information гэх мэт
 function renderNutritionOption(option) {
   return `
-    <div class="control">
-      <label class="checkbox">
-        <input
-          type="checkbox"
-          name="nutrition"
-          value="${escapeHtml(option.value)}"
-          ${option.checked ? "checked" : ""}
-        >
-        ${escapeHtml(option.label)}
-      </label>
-    </div>
+    <label class="nutrition-option">
+
+      <input
+        type="checkbox"
+        name="nutrition"
+        value="${escapeHtml(option.value)}"
+        ${option.checked ? "checked" : ""}
+      >
+
+      <span>${escapeHtml(option.label)}</span>
+
+    </label>
   `;
 }
 
-//  Үг бичиж хайх, хүнсний найрлага сонгох checkbox-уудыг бүгдийг нь агуулсан хайлт хийх хэсгийг HTML хэлбэрээр үүсгэх функц.
 export function renderSearchControls() {
-  const mainNutritionOptions = nutritionOptions.slice(0, 3); // Proximates, Minerals, Vitamins
-  const sampleInfoOptions = nutritionOptions.slice(3); // Collection information, Edible inedible part, Pretreatment conditions, Description, Images
+  const mainOptions = nutritionOptions.slice(0, 3);
+  const sampleOptions = nutritionOptions.slice(3);
 
   return `
     <div class="container box search-filters">
-      <!-- 2.1.1. Үг бичиж хайх -->
-      <div class="field has-addons">
-        <div class="control is-expanded">
+
+      <h3 class="sidebar-section-title">
+        <i class="fas fa-search"></i>
+        Search by food name:
+      </h3>
+
+      <div class="field">
+        <div class="control has-icons-left">
           <input
             id="searchTxt"
             class="input"
             type="text"
             placeholder="Food Name"
           >
-        </div>
-        <div class="control">
-          <button id="searchBtn" class="button is-primary" type="button">
-            Search
-          </button>
+
+          <span class="icon is-small is-left">
+            <i class="fas fa-bowl-food"></i>
+          </span>
         </div>
       </div>
 
-      <br>
+      <button
+        id="searchBtn"
+        class="button is-primary is-fullwidth"
+        type="button"
+      >
+        Search
+      </button>
 
-      <!-- 2.1.2. Хүнсний найрлага сонгох checkbox-ууд -->
-      <div class="field">
-        <label class="label">Nutritions:</label>
-        ${mainNutritionOptions.map(renderNutritionOption).join("")}
+      <h3 class="sidebar-section-title settings-title">
+        <i class="fas fa-tools"></i>
+        Search settings:
+      </h3>
 
-        <label class="label" style="margin-top: 1rem;">Sample informations:</label>
-        ${sampleInfoOptions.map(renderNutritionOption).join("")}
+      <div class="nutrition-menu">
+
+        <p class="nutrition-menu-title">
+          Nutritions
+        </p>
+
+        <div class="nutrition-submenu">
+          ${mainOptions.map(renderNutritionOption).join("")}
+        </div>
+
+        <details class="sample-menu">
+
+          <summary>
+            Sample informations
+          </summary>
+
+          <div class="nutrition-submenu">
+            ${sampleOptions.map(renderNutritionOption).join("")}
+          </div>
+
+        </details>
+
       </div>
+
     </div>
   `;
 }

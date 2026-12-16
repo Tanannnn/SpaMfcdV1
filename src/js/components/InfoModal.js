@@ -1,4 +1,5 @@
-import { escapeHtml } from "../utils/escapeHtml.js";
+import { escapeHtml } from "../fn/format.js";
+import { getLocalizedValue, t } from "../i18n/i18n.js";
 
 // 3. Аймгийн мэдээлэл болон food list харуулах modal
 export function renderInfoModal() {
@@ -8,34 +9,34 @@ export function renderInfoModal() {
 
       <div class="modal-card">
         <header class="modal-card-head">
-          <p class="modal-card-title" id="modalTitle">Province</p>
+          <p class="modal-card-title" id="modalTitle">${t("modal.province")}</p>
           <button class="delete" aria-label="close"></button>
         </header>
 
         <section class="modal-card-body">
-          <div id="modalContent">Information will appear here.</div>
+          <div id="modalContent">${t("modal.informationWillAppear")}</div>
         </section>
 
         <footer class="modal-card-foot is-flex is-justify-content-space-between">
           <div>
-            <span id="selectedCount" class="tag is-warning is-light is-medium">0 selected</span>
+            <span id="selectedCount" class="tag is-warning is-light is-medium">0 ${t("modal.selected")}</span>
           </div>
 
           <div class="buttons">
             <button class="button is-link is-small" id="clearFoodsBtn" type="button">
-              Clear
+              ${t("modal.clear")}
             </button>
 
             <button class="button is-link is-small" id="selectAllFoodsBtn" type="button">
-              Select all
+              ${t("modal.selectAll")}
             </button>
 
             <button class="button is-primary is-small" id="searchSelectedFoodsBtn" type="button">
-              Search
+              ${t("modal.search")}
             </button>
 
             <button class="button modal-close-btn is-dark is-small" type="button">
-              Close
+              ${t("modal.close")}
             </button>
           </div>
         </footer>
@@ -50,18 +51,18 @@ export function renderModalFoodList(foods) {
     <div class="content">
       ${foods
         .map((food) => {
-          const safeFoodCode = escapeHtml(food.foodCode);
-          const safeFoodName = escapeHtml(food.foodName);
+          const safeFoodCode = escapeHtml(food.food_code);
+          const safeFoodName = escapeHtml(getLocalizedValue(food.food_name));
 
           return `
-            <label class="checkbox is-block mb-2">
+            <label class="checkbox is-block mb-2 app-sublist-item overview-food-item">
               <input
                 type="checkbox"
                 class="overview-food-checkbox"
                 value="${safeFoodCode}"
                 data-foodname="${safeFoodName}"
               />
-              ${safeFoodName}
+              <span>${safeFoodName}</span>
             </label>
           `;
         })
@@ -81,10 +82,9 @@ export function openModal({ title, content }) {
   titleEl.textContent = title;
   contentEl.innerHTML = content;
   modal.classList.add("is-active");
+  modal.querySelector(".delete")?.focus();
   // count reset
-  setTimeout(() => {
-    updateSelectedCount();
-  }, 0);
+  updateSelectedCount();
 }
 
 // 3.2. Modal хаах
@@ -106,7 +106,9 @@ export function bindModalEvents() {
   const selectAllBtn = modal.querySelector("#selectAllFoodsBtn");
   const searchSelectedBtn = modal.querySelector("#searchSelectedFoodsBtn");
   const clearBtn = modal.querySelector("#clearFoodsBtn");
-  const countEl = modal.querySelector("#selectedCount");
+  modal.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeModal();
+  });
 
   bg?.addEventListener("click", closeModal);
   deleteBtn?.addEventListener("click", closeModal);
@@ -121,43 +123,43 @@ export function bindModalEvents() {
 
   // Clear all checkboxes
   clearBtn?.addEventListener("click", () => {
-    document.querySelectorAll(".overview-food-checkbox").forEach((checkbox) => {
+    modal.querySelectorAll(".overview-food-checkbox").forEach((checkbox) => {
       checkbox.checked = false;
     });
     updateSelectedCount();
   });
   // Select all checkboxes
   selectAllBtn?.addEventListener("click", () => {
-    document.querySelectorAll(".overview-food-checkbox").forEach((checkbox) => {
+    modal.querySelectorAll(".overview-food-checkbox").forEach((checkbox) => {
       checkbox.checked = true;
     });
     updateSelectedCount();
   });
 
-  // Update selected count text
-  function updateSelectedCount() {
-    const count = document.querySelectorAll(".overview-food-checkbox:checked").length;
-
-    const el = document.getElementById("selectedCount");
-    if (el) {
-      el.textContent = `${count} selected`;
-    }
-  }
   // Search selected foods
   searchSelectedBtn?.addEventListener("click", () => {
-    const checkedFoods = Array.from(document.querySelectorAll(".overview-food-checkbox:checked")).map((input) => ({
-      foodCode: input.value,
-      foodName: input.dataset.foodname,
+    const checkedFoods = Array.from(modal.querySelectorAll(".overview-food-checkbox:checked")).map((input) => ({
+      food_code: input.value,
+      food_name: input.dataset.foodname,
     }));
 
     if (!checkedFoods.length) {
-      alert("Please select at least one food.");
+      alert(t("notification.selectAtLeastOneFood"));
       return;
     }
 
     sessionStorage.setItem("pendingSelectedFoods", JSON.stringify(checkedFoods));
 
     closeModal();
-    window.location.hash = "#/search-advanced";
+    window.location.hash = "#/search";
   });
+}
+
+// Сонгосон хүнсний тоог шинэчлэх
+export function updateSelectedCount() {
+  const modal = document.getElementById("infoModal");
+  if (!modal) return;
+  const count = modal.querySelectorAll(".overview-food-checkbox:checked").length;
+  const el = document.getElementById("selectedCount");
+  if (el) el.textContent = `${count} ${t("modal.selected")}`;
 }

@@ -51,7 +51,10 @@ function main() {
     process.exit(1);
   }
 
-  const files = fs.readdirSync(imageDir).filter(isImageFile);
+  const files = fs.readdirSync(imageDir, { withFileTypes: true })
+    .filter(entry => entry.isFile() && isImageFile(entry.name))
+    .map(entry => entry.name)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const imageMap = buildImageMap(files);
 
   ensureDirectoryExists(outputDir);

@@ -1,17 +1,15 @@
-// 4. SVG газрын зургийг ачаалах
+// SVG газрын зургийг ачаалах
 export async function loadMapSvg() {
   const response = await fetch("./img/map.svg");
-
-  if (!response.ok) {
-    throw new Error("Failed to load map.svg");
-  }
-
+  if (!response.ok) throw new Error("Failed to load map.svg");
   return await response.text();
 }
 
-// 4.1. Аймгийн нэрээр food data шүүх
-export function getFoodsByProvince(nutritionData, provinceName) {
+// Аймгийн нэрээр food data шүүх (хуучин string болон {en,mn} бүтэц)
+export function getFoodsByProvince(nutritionData, provinceNameEn) {
   if (!Array.isArray(nutritionData)) return [];
-
-  return nutritionData.filter((item) => item.province === provinceName);
+  return nutritionData.filter((item) => {
+    const province = typeof item.province === "object" ? item.province?.en : item.province;
+    return typeof province === "string" && province.trim() === provinceNameEn.trim();
+  });
 }

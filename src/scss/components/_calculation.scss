@@ -1,0 +1,11 @@
+/* II.11 — Food calculator */
+.calculation-info .notification { font-size: .9rem; line-height: 1.65; }
+.calculation-info code { white-space: normal; }
+.calculation-section { margin: 1.4rem 0 2rem; }
+.calculation-section h2 { color:#53627a; font-weight:700; margin-bottom:.8rem; }
+.calculation-section .table { font-size:.85rem; min-width:670px; }
+.calculation-section .table td, .calculation-section .table th { vertical-align:middle; }
+.calculation-section .amount-input { min-width:80px; max-width:145px; }
+.calculation-section .select, .calculation-section .select select { max-width:100%; }
+.calculation-section .calculation-total { background:#f1f2f4; font-weight:600; }
+.calculation-reference-note { font-size:.8rem; color:var(--text-soft); }

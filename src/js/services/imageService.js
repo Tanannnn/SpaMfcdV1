@@ -1,19 +1,27 @@
 let imageMap = {};
+let loadingPromise = null;
+let loaded = false;
 
-// ./data/images.json файлаас бүх зургын зам json-ыг авна.
+// ./data/images.json файлаас бүх зурагны замыг авна.
 export async function loadImages() {
-  // Хэрэв аль хэдийн зурагны мэдээлэл ачаалагдсан бол дахин ачаалахгүй.
-  if (Object.keys(imageMap).length > 0) return;
-
-  const response = await fetch("./data/images.json");
-  if (!response.ok) {
-    throw new Error("Failed to load images.json");
+  if (loaded) return;
+  if (!loadingPromise) {
+    loadingPromise = (async () => {
+      const response = await fetch("./data/images.json");
+      if (!response.ok) throw new Error("Failed to load images.json");
+      const data = await response.json();
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw new Error("Invalid images.json");
+      }
+      imageMap = data;
+      loaded = true;
+    })().finally(() => { loadingPromise = null; });
   }
-
-  imageMap = await response.json(); // Бүх images json { "01_0001": ["img/foods/01_0001_001.jpg", "img/foods/01_0001_001.jpg"], ... }
+  return loadingPromise;
 }
 
-// "01_0001" --> ["img/foods/01_0001_001.jpg", "img/foods/01_0001_001.jpg"]
+// 01_0001 -> ["img/foods/01_0001_001.jpg", ...]
 export function getImagesByFoodCode(foodCode) {
-  return imageMap[foodCode] || [];
+  return Object.hasOwn(imageMap, foodCode) && Array.isArray(imageMap[foodCode])
+    ? imageMap[foodCode] : [];
 }

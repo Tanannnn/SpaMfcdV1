@@ -1,8 +1,8 @@
-import { getNutritions } from "../services/nutritionService.js"; // Хоолны шим тэжээлийн өгөгдлийг авна.
+import { getLegacyNutritions as getNutritions } from "../services/nutritionService.js"; // Хоолны шим тэжээлийн өгөгдлийг авна.
 import { renderSearchFilters } from "../components/SearchFilters.js"; // Хайлт хийх хэсгийг HTML болгоно.
-import { renderNutritionTables } from "../components/NutritionTables.js"; // Хайлтын үр дүнг хүснэгт хэлбэрээр HTML болгоно.
+import { renderNutritionTables } from "../components/nutritionTablesAdvanced.js"; // Хайлтын үр дүнг хүснэгт хэлбэрээр HTML болгоно.
 import { loadImages } from "../services/imageService.js";
-import { renderImageModal, bindImageModalEvents } from "../components/ImageModal.js";
+import { renderImageModal, bindImageModalEvents } from "../components/imageModal.js";
 
 let nutritionData = [];
 

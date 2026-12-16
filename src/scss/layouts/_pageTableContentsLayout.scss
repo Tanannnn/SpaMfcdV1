@@ -1,0 +1,9 @@
+.app-title { color:#3d4352; font-size:clamp(1.6rem,3.2vw,2.25rem); line-height:1.12; letter-spacing:-.035em; font-weight:800; max-width:760px; margin-bottom:.5rem; }
+.app-line { width:76px; height:3px; border-radius:999px; background:var(--orange); margin-bottom:1.5rem; }
+.app-subtitle { color:#607089; font-size:clamp(1rem,2vw,1.35rem); font-weight:bold; line-height:1.6; max-width:760px; margin-bottom:2.5rem; }
+.app-tbl { font-size:.9rem; max-width:100%; overflow-x:auto; }
+.app-tbl .table { background:white; color:#475569; }
+.app-tbl .table th { color:#363d4a; }
+.app-tbl .table td, .app-tbl .table th { border-color:#dce1e8; padding:.5em .65em; }
+.app-tbl .table td:first-child { min-width:10rem; }
+@media(max-width:768px) { .app-tbl .table td:first-child { min-width:5rem; } }

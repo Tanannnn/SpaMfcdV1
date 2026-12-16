@@ -1,0 +1,11 @@
+.app-menu-label { color:#586984; font-size:1.05rem; font-weight:800; text-transform:none; letter-spacing:0; margin-bottom:.4rem; margin-top:1.25rem; }
+.app-menu-label:first-child { margin-top:0; }
+.app-sidebar .menu-list { font-size:.9rem; }
+.app-sidebar .menu-list a { color:var(--text-soft); padding:.4rem .6rem; }
+.app-toggle-sublist { white-space:nowrap; }
+.app-sidebar .menu-list .app-sublist { margin-top:.1rem; margin-bottom:.3rem; padding-left:.65rem; }
+.app-sublist-item { display:block; position:relative; white-space:nowrap; line-height:1.6rem; cursor:pointer; }
+.app-sublist-item:hover { background:var(--hover-bg); }
+.app-sublist-item input[type="checkbox"] { position:absolute; opacity:0; width:1px; height:1px; }
+.app-sublist-item input[type="checkbox"]:checked + span { color:var(--green); }
+.app-sublist-item input[type="checkbox"]:focus-visible + span { outline:2px solid var(--green); }

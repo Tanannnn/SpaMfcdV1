@@ -1,0 +1,18 @@
+/* II.10.4 SVG газрын зураг */
+.map-wrap { width: 100%; overflow: hidden; }
+#svg-container svg { width: 100%; height: auto; display: block; transform: translateX(-4%); }
+#svg-container svg #features path { fill: #2bac73; stroke: #fff; stroke-width: 1; cursor: pointer; transition: fill .2s; }
+#svg-container svg #features path:hover, #svg-container svg #features path:focus-visible { fill: #ff914d; }
+#svg-container svg #map-pin path { fill: #ef6f76; stroke: #fff; stroke-width: .5; }
+#svg-container svg #label_points use { cursor: pointer; }
+#svg-container svg #label_points text { pointer-events: none; stroke: none; }
+#svg-container svg #points { pointer-events: none; }
+.overview-columns { margin-top: 1rem; align-items: flex-start; }
+.overview-text .txt { margin-top: 0; text-align: justify; }
+#hero .app-title { margin-bottom: .25rem; }
+#infoModal .overview-food-item { white-space: normal; }
+#infoModal .overview-food-item input[type="checkbox"] { position: static; opacity: 1; width: auto; height: auto; margin-right: .5rem; }
+@media (max-width: 768px) {
+  #svg-container svg { transform: none; }
+  #infoModal .modal-card-foot { flex-wrap: wrap; gap: .5rem; }
+}
